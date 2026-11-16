@@ -235,8 +235,9 @@ namespace net.vieapps.Components.Security
 		Published,
 
 		/// <summary>
-		/// Archieved mean the content is archieved for using with other purpose in the furture.
+		/// Archived mean the content is archived for using with other purpose in the furture.
 		/// </summary>
+		Archived,
 		Archieved
 	}
 
