@@ -29,8 +29,8 @@ namespace net.vieapps.Components.Security
 				{
 					{ "typ", "JWT" },
 					{ "alg", hashAlgorithm.Replace(StringComparison.OrdinalIgnoreCase, "SHA", "HS") }
-				}.ToJson().ToString(Formatting.None).ToBase64Url(),
-				(payload ?? new JObject()).ToString(Formatting.None).ToBase64Url()
+				}.ToJson().AsString().ToBase64Url(),
+				(payload ?? new JObject()).AsString().ToBase64Url()
 			};
 			segments.Add(segments.Join(".").GetHMAC(key ?? CryptoService.DEFAULT_PASS_PHRASE, hashAlgorithm, false).ToBase64Url(true));
 			return segments.Join(".");
